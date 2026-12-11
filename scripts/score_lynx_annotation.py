@@ -1,16 +1,14 @@
 """Score the Lynx reasoning annotation: Cohen's kappa + reliance breakdown.
 
-Reads two coders' labels and the (held-aside) key, reports inter-annotator agreement,
-and breaks down the reliance labels by item type. Reproducible from the committed files.
-
     python scripts/score_lynx_annotation.py \
-        --coder1 results_exp1/annotation/lynx_annotation_coder1.csv \
-        --coder2 results_exp1/annotation/lynx_annotation_coder2.csv \
-        --key    results_exp1/annotation/lynx_annotation.key.csv \
-        --out    results_exp1/annotation/lynx_annotation_scored.csv
+        --coder1 data/annotation/lynx_exp1/v2_passage_shown/coderA.csv \
+        --coder2 data/annotation/lynx_exp1/v2_passage_shown/coderB.csv \
+        --key    data/annotation/lynx_exp1/v2_passage_shown/key.csv \
+        --out    data/annotation/lynx_exp1/v2_passage_shown/scored.csv
 
 Labels: passage | outside_knowledge | both | unclear.
 """
+
 import argparse
 import csv
 import collections

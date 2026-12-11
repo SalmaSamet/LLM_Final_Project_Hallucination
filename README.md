@@ -8,11 +8,11 @@ calibrated, and whether post-hoc recalibration helps.
 
 ## Research questions
 
-| | Question |
-|---|---|
-| **RQ1 – Detection** | How well do detectors find hallucinations in medical vs. general QA? (AUROC, F1) |
-| **RQ2 – Calibration** | Are their confidence scores reliable in each domain? (ECE, Brier) |
-| **RQ3 – Recalibration** | Do Platt, temperature or isotonic scaling fix them? |
+|                         | Question                                                                         |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| **RQ1 – Detection**     | How well do detectors find hallucinations in medical vs. general QA? (AUROC, F1) |
+| **RQ2 – Calibration**   | Are their confidence scores reliable in each domain? (ECE, Brier)                |
+| **RQ3 – Recalibration** | Do Platt, temperature or isotonic scaling fix them?                              |
 
 ## Setup
 
@@ -21,12 +21,12 @@ LettuceDetect-v2 (Qwen), MiniCheck-7B, Lynx-8B.
 
 **Datasets:**
 
-| Dataset | Domain |
-|---|---|
-| RAGTruth QA | General |
-| RAGBench CovidQA | Medical |
+| Dataset           | Domain  |
+| ----------------- | ------- |
+| RAGTruth QA       | General |
+| RAGBench CovidQA  | Medical |
 | RAGBench PubMedQA | Medical |
-| MedHallu | Medical |
+| MedHallu          | Medical |
 
 Each dataset is split 20% calibration / 80% evaluation, grouped by source question to avoid
 leakage. Calibrators and thresholds are fitted on the calibration split only.
@@ -65,11 +65,11 @@ Outputs (metrics, figures, CSV/JSON/Markdown tables) go to `results/`, which is 
 Detectors need conflicting dependencies, so each family gets its own environment
 (Python 3.11/3.12):
 
-| Detector | Extra | Hardware | Command |
-|---|---|---|---|
-| HHEM | `hhem` | CPU OK | `infer --detector hhem` |
-| LettuceDetect v1 / v2 | `lettucedetect` | CUDA GPU | `infer --detector lettucedetect --device cuda` (v2; `lettucedetect-v1` for v1) |
-| MiniCheck, Lynx | `vllm` | Linux + NVIDIA, ~16 GB each | `infer --detector minicheck` / `lynx --device cuda --batch-size 64` |
+| Detector              | Extra           | Hardware                    | Command                                                                        |
+| --------------------- | --------------- | --------------------------- | ------------------------------------------------------------------------------ |
+| HHEM                  | `hhem`          | CPU OK                      | `infer --detector hhem`                                                        |
+| LettuceDetect v1 / v2 | `lettucedetect` | CUDA GPU                    | `infer --detector lettucedetect --device cuda` (v2; `lettucedetect-v1` for v1) |
+| MiniCheck, Lynx       | `vllm`          | Linux + NVIDIA, ~16 GB each | `infer --detector minicheck` / `lynx --device cuda --batch-size 64`            |
 
 ```bash
 # example: HHEM
@@ -125,16 +125,6 @@ src/medical_hallucinations/
   evaluation/counterfactual.py   Extension 1 metrics
 scripts/          Extension 1 scripts (item building, inference, analysis, annotation)
 tests/            unit tests (offline)
-report/           project report (.docx) and its build script
-lab_run_info/     GPU info, package versions and Lynx error cases from the lab runs
 data/annotation/  Lynx reasoning annotation (Extension 1, human-coded)
 data/, artifacts/, results/   otherwise generated locally, git-ignored
-```
-
-## Report
-
-The full write-up is `report/Hallucination_Detector_Report.docx`. To rebuild it from `results/`:
-
-```bash
-npm install docx@9.5.1 && node report/build_report.js
 ```
